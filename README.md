@@ -93,9 +93,9 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 ## What's next
 
 - More mentor bots for other subjects — same recipe, new role prompt, new subject folder.
-- Certs, in order: Network+ → SC-200 → SC-300 → AZ-104 → SC-500, then CySA+ and Linux+.
+- Certs, in order: Network+ → SC-200 → SC-300 → AZ-104 → SC-500, then CySA+, Linux+, and SecAI+ (CompTIA Security AI).
 - IAM: Entra ID deep dive — Conditional Access, PIM, identity governance, access reviews, passwordless and phishing-resistant MFA.
-- Skills underneath: KQL, Sentinel playbooks and SOAR, Wireshark and Nmap, Python for automation, Terraform and Bicep, Azure Arc, Checkov and tfsec.
+- Skills underneath: KQL, Sentinel playbooks and SOAR, Wireshark and Nmap, Python for automation, Docker and containers, n8n workflow automation, Terraform and Bicep, Azure Arc, Checkov and tfsec.
 - GRC layer: NIST CSF 2.0, NIST RMF, SP 800-53, ISO 27001, CIS Benchmarks, DISA STIGs, MITRE ATT&CK (including ICS), NERC CIP.
 - AI security layer: OWASP Top 10 for LLMs, NIST AI RMF, EU AI Act, prompt-injection defense, AI agent supervision, securing AI workloads (Entra Agent ID, Copilot agents, Foundry guardrails, Defender for AI), Microsoft Perception (agentic SOC — red, blue, and green team agents).
 - Projects: hands-on Sentinel and Defender labs, and Project Casefile — the Wazuh → n8n → Ollama triage → DFIR-IRIS SOAR pipeline, with RAG on top later.
