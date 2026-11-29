@@ -24,7 +24,7 @@ flowchart TD
     subgraph PCBox[My PC]
         PC[Drive for Desktop - Mirror files]
         ObsidianPC[Obsidian]
-        Hermes[Hermes mentor bots]
+        Hermes[Hermes - mentor bots + Discord gateway]
     end
 
     subgraph PhoneBox[My phone]
@@ -34,6 +34,7 @@ flowchart TD
 
     Muse[Muse - my AI assistant]
     Notebook[Gemini Notebook - reads study notes]
+    Discord[Discord - Hermes_Bot]
 
     Drive <--> PC
     PC <--> ObsidianPC
@@ -42,6 +43,7 @@ flowchart TD
     GSync <--> ObsidianPhone
     Drive <--> Muse
     Drive --> Notebook
+    Hermes <--> Discord
 ```
 
 A change anywhere ends up everywhere.
