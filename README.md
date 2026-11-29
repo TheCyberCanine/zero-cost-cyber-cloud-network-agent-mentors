@@ -87,8 +87,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 
 ## What's next
 
-- Add Network+ study notes to the vault (and to Gemini Notebook) as I work through the cert.
-- Keep the cert board updated as I pass exams.
+- Add more mentor bots for other subjects in the future — same recipe, new role prompt, new subject folder.
 
 ## Cost
 
