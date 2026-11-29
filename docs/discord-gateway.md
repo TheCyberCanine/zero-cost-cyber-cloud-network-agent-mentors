@@ -54,7 +54,9 @@ stops the gateway.
   HTTP 400, "unexpected model name format". `gemini-3-flash-preview`
   works. (2.5-flash is also retired for new API users, so don't use it
   anyway.) The mentors stay on Gemini 3 Flash — each profile has its own
-  model.
+  model. The mentors run `gemini-3.0-flash`; the default profile runs
+  `gemini-3-flash-preview` — same "Gemini 3 Flash" family, different IDs
+  per profile, so don't copy one into the other.
 - **Gateway chats don't show in Hermes Desktop.** Sessions are separate
   per surface — a Discord conversation lives in Discord, a Desktop
   conversation lives in Desktop. The profile's memory is shared, but the
