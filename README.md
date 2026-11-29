@@ -58,6 +58,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 | GSync | Syncs the Drive folder into Obsidian on iPhone. Needs your own Google Cloud OAuth client | Free |
 | Drive for Desktop | Mirrors the same folder to the PC, so desktop apps read the files straight off the disk | Free |
 | Hermes mentor bots | Three bots in Hermes Desktop (Bot Mode): Networking, Azure, and Cyber Mentors. Each reads the vault, writes lesson notes back, and runs on Gemini 3 Flash (free tier) — $0 in API credits | Free |
+| Discord gateway | Talk to Hermes from Discord — DMs and @mentions in server channels. PC must be on; the gateway talks to the default profile, not the mentors | Free |
 | Gemini Notebook | Study notes as sources for audio overviews, study guides, and quizzing. It reads from the vault, never writes back | Free |
 | Bases dashboard | An Obsidian Bases dashboard: cert-path table, kanban board of certs by status, and a table of all vault notes | Free |
 
@@ -77,6 +78,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 5. Designed the mentor bots and wrote their role prompts — [Networking Mentor](mentors/networking-mentor.md), [Azure Mentor](mentors/azure-mentor.md), and [Cyber Mentor](mentors/cyber-mentor.md). Each bot reads the vault first, teaches one step at a time, and writes a lesson note back after each session.
 6. Built the Bases dashboard (cert path table, cert board, vault notes).
 7. Created a Gemini Notebook, reserved for study notes.
+8. Set up the Discord gateway so I can talk to Hermes from my phone: created a Discord application and bot, ran `hermes gateway setup`, started the gateway. Full walkthrough: [docs/discord-gateway.md](docs/discord-gateway.md).
 
 ## What I learned
 
@@ -84,6 +86,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 - Small models can teach the basics fine, but they invent details on exact syntax — KQL, Mermaid, subnet math. Verify anything exact against the official source, even from a frontier model.
 - A 4B model fits a 10GB GPU easily at 64K context. A 7–8B model hits the KV cache wall at that size, so it needs a smaller context or a quantized cache.
 - The cloud is the backup, not the thing apps read from. Apps read the local folder; sync just keeps that folder the same everywhere.
+- The Discord gateway only picks up a new token after a restart — the old process keeps running with the old config. And the model name has to be the exact lowercase API ID (`gemini-3-flash-preview`, not `Gemini-2.5-flash`) or Google rejects the request.
 
 ## What's next
 
