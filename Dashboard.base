@@ -1,0 +1,43 @@
+filters: file.ext == "md"
+properties:
+  note.status:
+    displayName: Status
+  note.step:
+    displayName: Step
+views:
+  - type: table
+    name: Cert path
+    filters:
+      and:
+        - file.inFolder("Certs")
+    order:
+      - file.name
+      - status
+      - step
+    sort:
+      - property: step
+        direction: ASC
+  - type: kanban
+    name: Cert board
+    filters:
+      and:
+        - file.inFolder("Certs")
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Next up
+      - Planned
+      - Later
+    order:
+      - file.name
+      - step
+  - type: table
+    name: Vault notes
+    order:
+      - file.name
+      - file.tags
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
