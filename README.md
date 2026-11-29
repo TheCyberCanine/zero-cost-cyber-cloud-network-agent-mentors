@@ -1,4 +1,4 @@
-# Zero-Cost Cyber Stack
+# Zero Cost Cyber Agent Mentor
 
 I couldn't afford another subscription, so I built my own study system for $0.
 
