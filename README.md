@@ -17,34 +17,7 @@ no career profile, goals, or personal information. Just the build.
 One folder is the center of everything: the vault folder in Google Drive.
 Every device and tool reads and writes that same folder.
 
-```mermaid
-flowchart TD
-    Drive[Google Drive - vault folder]
-
-    subgraph PCBox[My PC]
-        PC[Drive for Desktop - Mirror files]
-        ObsidianPC[Obsidian]
-        Hermes[Hermes - mentor bots + Discord gateway]
-    end
-
-    subgraph PhoneBox[My phone]
-        GSync[GSync]
-        ObsidianPhone[Obsidian]
-    end
-
-    Muse[Muse - my AI assistant]
-    Notebook[Gemini Notebook - reads study notes]
-    Discord[Discord - Hermes_Bot]
-
-    Drive <--> PC
-    PC <--> ObsidianPC
-    PC <--> Hermes
-    Drive <--> GSync
-    GSync <--> ObsidianPhone
-    Drive <--> Muse
-    Drive --> Notebook
-    Hermes <--> Discord
-```
+![How the stack fits together](diagrams/stack-pipeline.gif)
 
 A change anywhere ends up everywhere.
 
