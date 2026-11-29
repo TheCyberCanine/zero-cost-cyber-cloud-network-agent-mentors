@@ -100,7 +100,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 - Skills underneath: KQL, Sentinel playbooks and SOAR, Wireshark and Nmap, Nessus for vulnerability management, Python for automation, Git and GitHub, Docker and containers, n8n workflow automation, Terraform and Bicep, Azure Arc, Checkov and tfsec, Zero Trust principles.
 - GRC layer: NIST CSF 2.0, NIST RMF, SP 800-53, ISO 27001, CIS Benchmarks, DISA STIGs, MITRE ATT&CK (including ICS), NERC CIP.
 - AI security layer: OWASP Top 10 for LLMs, NIST AI RMF, EU AI Act, prompt-injection defense, AI agent supervision, securing AI workloads (Entra Agent ID, Agent 365, Copilot agents, Foundry guardrails, Defender for AI), Microsoft Perception (agentic SOC — red, blue, and green team agents).
-- Projects: hands-on Sentinel and Defender labs, and [Project Casefile](docs/project-casefile.md) — the Wazuh → n8n → Ollama triage → DFIR-IRIS SOAR pipeline, with RAG on top later.
+- Projects: hands-on Sentinel and Defender labs, and Project Casefile — the Wazuh → n8n → Ollama triage → DFIR-IRIS SOAR pipeline, with RAG on top later.
 
 ## Cost
 
