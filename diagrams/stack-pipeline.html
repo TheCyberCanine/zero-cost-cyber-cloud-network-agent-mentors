@@ -24,7 +24,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 6000ms;
+      --motion-total: 10000ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -61,24 +61,31 @@
     .flow-token {
       opacity: 1;
       pointer-events: none;
-      animation: token-flow 6s linear infinite;
+      animation: token-flow 10s linear infinite;
     }
     /* Token path: Obsidian (PC) -> Drive for Desktop -> Google Drive ->
-       GSync -> Google Drive -> Drive for Desktop -> Hermes -> Discord.
-       Keyframe stops are proportional to segment length (total 1720 units)
+       GSync -> Google Drive -> Muse -> Google Drive -> Drive for Desktop ->
+       Hermes -> Discord.
+       Keyframe stops are proportional to segment length (total 2640 units)
        so the dot travels at constant speed. */
     @keyframes token-flow {
       0%     { transform: translate(0, 0); }
-      4.7%   { transform: translate(0, 80px); }
-      23.3%  { transform: translate(320px, 80px); }
-      32.1%  { transform: translate(472px, 80px); }
-      36.7%  { transform: translate(472px, 0); }
-      45.3%  { transform: translate(620px, 0); }
-      54.0%  { transform: translate(472px, 0); }
-      58.6%  { transform: translate(472px, 80px); }
-      67.4%  { transform: translate(320px, 80px); }
-      86.0%  { transform: translate(0, 80px); }
-      90.7%  { transform: translate(0, 160px); }
+      3.0%   { transform: translate(0, 80px); }
+      15.2%  { transform: translate(320px, 80px); }
+      20.9%  { transform: translate(472px, 80px); }
+      23.9%  { transform: translate(472px, 0); }
+      29.5%  { transform: translate(620px, 0); }
+      35.2%  { transform: translate(472px, 0); }
+      38.2%  { transform: translate(472px, 80px); }
+      43.9%  { transform: translate(320px, 80px); }
+      45.5%  { transform: translate(360px, 80px); }
+      51.5%  { transform: translate(360px, 240px); }
+      61.4%  { transform: translate(620px, 240px); }
+      71.2%  { transform: translate(360px, 240px); }
+      77.3%  { transform: translate(360px, 80px); }
+      78.8%  { transform: translate(320px, 80px); }
+      90.9%  { transform: translate(0, 80px); }
+      93.9%  { transform: translate(0, 160px); }
       100%   { transform: translate(0, 320px); }
     }
 
