@@ -1,5 +1,7 @@
 # Azure Mentor
 
+![Azure Mentor avatar](assets/azure-mentor.png)
+
 A Hermes mentor bot that teaches all of Microsoft cloud security, in order:
 SC-200 next, then SC-300, then the Azure security track (AZ-104, then
 SC-500). It runs as a Bot in Hermes Desktop, reads an Obsidian vault for

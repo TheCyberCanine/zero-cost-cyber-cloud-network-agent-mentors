@@ -1,5 +1,7 @@
 # Cyber Mentor
 
+![Cyber Mentor avatar](assets/cyber-mentor.png)
+
 A Hermes mentor bot for defensive security (blue team): detection, alert
 triage, threat hunting, incident response, vulnerability management, log
 analysis, and forensics and threat-intel basics — plus Security+ retention

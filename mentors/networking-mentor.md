@@ -1,5 +1,7 @@
 # Networking Mentor
 
+![Networking Mentor avatar](assets/networking-mentor.png)
+
 A Hermes mentor bot that teaches CompTIA Network+ (N10-009) from the basics.
 It runs as a Bot in Hermes Desktop, reads an Obsidian vault for context, and
 writes a short lesson note back into the vault after each session.
