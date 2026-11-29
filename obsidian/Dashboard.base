@@ -1,9 +1,19 @@
 filters: file.ext == "md"
+
+formulas:
+  status_badge: 'if(status == "Next up", "▶ Next up", if(status == "Planned", "○ Planned", if(status == "Later", "◇ Later", if(status == "Done", "✓ Done", status))))'
+  days_since_update: 'if(file.mtime, (today() - file.mtime).days, "")'
+
 properties:
   note.status:
     displayName: Status
   note.step:
     displayName: Step
+  formula.status_badge:
+    displayName: Status
+  formula.days_since_update:
+    displayName: Days since update
+
 views:
   - type: table
     name: Cert path
@@ -12,32 +22,65 @@ views:
         - file.inFolder("Certs")
     order:
       - file.name
-      - status
+      - formula.status_badge
       - step
     sort:
       - property: step
         direction: ASC
+    summaries:
+      file.name: Unique
+
+  - type: cards
+    name: Up next
+    filters:
+      and:
+        - file.inFolder("Certs")
+        - 'status == "Next up"'
+    order:
+      - file.name
+      - formula.status_badge
+      - step
+
   - type: kanban
     name: Cert board
     filters:
       and:
         - file.inFolder("Certs")
     groupBy:
-      property: status
+      property: note.status
       direction: ASC
     groupOrder:
       - Next up
       - Planned
       - Later
+      - Done
     order:
       - file.name
       - step
+
+  - type: table
+    name: Study notes
+    filters:
+      and:
+        - file.inFolder("Study")
+    order:
+      - file.name
+      - file.folder
+      - formula.days_since_update
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 20
+
   - type: table
     name: Vault notes
     order:
       - file.name
       - file.tags
+      - formula.days_since_update
       - file.mtime
     sort:
       - property: file.mtime
         direction: DESC
+    limit: 25
