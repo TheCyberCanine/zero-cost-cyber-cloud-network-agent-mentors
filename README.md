@@ -63,18 +63,6 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 - The cloud is the backup, not the thing apps read from. Apps read the local folder; sync just keeps that folder the same everywhere.
 - The Discord gateway only picks up a new token after a restart — the old process keeps running with the old config. And the model name has to be the exact lowercase API ID (`gemini-3-flash-preview`, not `Gemini-2.5-flash`) or Google rejects the request.
 
-## What's next
-
-- More mentor bots for other subjects — same recipe, new role prompt, new subject folder.
-- Certs, in order: Network+ → SC-200 → SC-300 → AZ-104 → SC-500, then CySA+, Linux+, and SecAI+ (CompTIA Security AI).
-- IAM: Entra ID deep dive — Conditional Access, dynamic Conditional Access, PIM, identity governance, access reviews, dynamic permissions, passwordless and phishing-resistant MFA.
-- Microsoft stack: Sentinel (in the Defender portal via ISOC), Defender XDR and Defender for Endpoint, Defender for Cloud, Intune, Azure Policy, Microsoft Purview, Azure AI Foundry and Azure OpenAI, Microsoft 365 Copilot and Copilot Studio, Microsoft Graph Security API.
-- Fortinet: FortiGate firewalls and the NSE cert track.
-- Skills underneath: KQL, Sentinel playbooks and SOAR, Wireshark and Nmap, Nessus for vulnerability management, Python for automation, Git and GitHub, Docker and containers, n8n workflow automation, Terraform and Bicep, Azure Arc, Checkov and tfsec, Zero Trust principles.
-- GRC layer: NIST CSF 2.0, NIST RMF, SP 800-53, ISO 27001, CIS Benchmarks, DISA STIGs, MITRE ATT&CK (including ICS), NERC CIP.
-- AI security layer: OWASP Top 10 for LLMs, NIST AI RMF, EU AI Act, prompt-injection defense, AI agent supervision, securing AI workloads (Entra Agent ID, Agent 365, Copilot agents, Foundry guardrails, Defender for AI), Microsoft Perception (agentic SOC — red, blue, and green team agents).
-- Projects: hands-on Sentinel and Defender labs, and Project Casefile — the Wazuh → n8n → Ollama triage → DFIR-IRIS SOAR pipeline, with RAG on top later.
-
 ## Cost
 
 $0. Every piece is a free tier, a free plugin, or a local model running on hardware I already own.
