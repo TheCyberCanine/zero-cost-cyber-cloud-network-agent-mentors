@@ -1,3 +1,4 @@
+# Cert notes need `status` (Next up / Planned / Later / Done) and `step` frontmatter for the Cert path, Up next, and Cert board views to work.
 filters: file.ext == "md"
 
 formulas:
@@ -40,6 +41,9 @@ views:
       - file.name
       - formula.status_badge
       - step
+    sort:
+      - property: step
+        direction: ASC
 
   - type: kanban
     name: Cert board
