@@ -73,7 +73,9 @@ gives separate daily budgets. Check your real numbers at
 aistudio.google.com/rate-limit — Gemini 3 Flash measured Dec 3, 2026 at
 5 requests a minute, about 250K tokens a minute, and 20 requests a day,
 which is why the bots run local by default and keep Gemini as the
-fallback.
+fallback. If the Gemini fallback gets used a lot, `gemini-3.5-flash-lite`
+is the practical pick — about 500 requests a day, 25x the budget, weaker
+but fine for teaching.
 
 The default Hermes profile (the one the Discord gateway talks to) runs
 `gemini-3-flash-preview` — a different profile, a different model ID.
@@ -116,4 +118,4 @@ The order that keeps it safe:
    Letter). Windows hands USB drives whatever letter is free, so the
    letter can change and break Hermes's paths.
 2. Run `hermes backup` (and encrypt it, above).
-3. Move `HERMES_HOME` to the external drive.
+3. Copy the Hermes folder to the external drive, set `HERMES_HOME` to the copy, restart Hermes and check the bots and chats are intact — only then delete the C: copy. Never cut-and-paste.
