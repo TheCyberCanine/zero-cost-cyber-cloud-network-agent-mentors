@@ -11,11 +11,12 @@ into the vault after each session.
 
 ## Model
 
-Runs on Gemini 3 Flash (`gemini-3.0-flash`, free tier) so teaching costs
-$0 in API credits. A frontier model handles the concepts fine — for exact
-commands or tool output, verify before trusting it. Local models chat fine
-but fumble Hermes's tool calls, so they can't read the vault — that's why
-the bot runs on Gemini.
+Runs on Qwen3 8B (`qwen3:8b-64k`, the 64K-context Modelfile build) locally
+by default — no API limits — with Gemini 3 Flash (`gemini-3.0-flash`, free
+tier) as the fallback. Qwen3 8B reads the vault fine (vault-read test passed
+Dec 3, 2026). Qwen3 8B handles the concepts fine — for exact commands or tool
+output, verify before trusting it. The smaller local models fumble Hermes's
+tool calls, so they can't run the mentors.
 
 ## Setup
 
@@ -27,7 +28,7 @@ the bot runs on Gemini.
    read it.` — and switch on the built-in Obsidian skill for the bot.
    (The `.env` / `OBSIDIAN_VAULT_PATH` route is the CLI way; on Hermes
    Desktop the SOUL.md line is what works.)
-4. Pick Gemini 3 Flash as the bot's model.
+4. Pick `qwen3:8b-64k` (Ollama) as the bot's model — Gemini 3 Flash is the fallback. (Build the 64K variant first — see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
 
 ## Shared rules
 
