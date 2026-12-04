@@ -53,15 +53,12 @@ stops the gateway.
   profile had `Gemini-2.5-flash` and Google rejected every request with
   HTTP 400, "unexpected model name format". `gemini-3-flash-preview`
   works. (2.5-flash is also retired for new API users, so don't use it
-  anyway.) The mentors stay on Gemini 3 Flash — each profile has its own
-  model. The mentors run `gemini-3.0-flash`; the default profile runs
-  `gemini-3-flash-preview` — same "Gemini 3 Flash" family, different IDs
-  per profile, so don't copy one into the other.
+  anyway.) The mentors run `qwen3:8b-64k` locally; Gemini 3 Flash
+  (`gemini-3.0-flash`) is their fallback. The default profile runs
+  `gemini-3-flash-preview` — a different profile, a different model ID,
+  so don't copy one into the other.
 - **Gateway chats don't show in Hermes Desktop.** Sessions are separate
   per surface — a Discord conversation lives in Discord, a Desktop
   conversation lives in Desktop. The profile's memory is shared, but the
   threads aren't. Don't run the same conversation in both places at once.
-- **Free-tier caps are per model, per project.** The default chat and the
-  mentors draw from separate budgets, so chatting on Discord doesn't eat
-  the mentors' allowance. 3.8-flash is about 20 requests a day; check the
-  real numbers at aistudio.google.com/rate-limit.
+- **Free-tier caps are per model, per project.** The default chat runs through the Nous Portal, so it doesn't touch your Google budget at all; the mentors run locally on Qwen, so they don't either — only the Gemini fallback draws from the 20-requests-a-day cap. 3.8-flash is about 20 requests a day; check the real numbers at aistudio.google.com/rate-limit.
