@@ -1,7 +1,8 @@
 # Hermes setup
 
 Hermes Desktop is the AI agent that runs the mentor bots. It's free — the
-bots run on Gemini's free tier, and anything local runs on Ollama.
+bots run on Qwen3 8B locally (Ollama), with Gemini's free tier as the
+fallback.
 
 ## What it is
 
@@ -32,7 +33,14 @@ so back them up separately.
    `OBSIDIAN_VAULT_PATH` route is the CLI way; on Hermes Desktop the
    SOUL.md line is what works. There is no env-var field in the Desktop
    UI.)
-4. Set the bot's provider to "Gemini Flash" — a custom endpoint:
+4. Set the bot's provider to Ollama — a local endpoint:
+
+   - Endpoint: `http://localhost:11434` (Hermes appends `/v1` itself).
+   - Model: `qwen3:8b-64k` — the 64K-context build (see below); stock
+     Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.
+
+   Gemini 3 Flash is the fallback, if local can't do something — a custom
+   endpoint:
 
    - Endpoint: `https://generativelanguage.googleapis.com/v1beta/openai/`
    - API Mode: Chat Completions
@@ -40,42 +48,42 @@ so back them up separately.
      chat or put it in a repo.
    - Model: `gemini-3.0-flash` ("Gemini 3 Flash - Preview" in Hermes).
 
-## Why Gemini, not a local model
+## Why Qwen3 8B, with Gemini as the fallback
 
-Local models chat fine, but most fumble Hermes's tool calls — and the
-mentors depend on tool calls to read the vault and write lesson notes
-back. Gemma 3 4B doesn't support tools at all. Qwen3 4B and Qwen2.5 7B
-both mangled the tool-call format. One exception, tested Dec 3, 2026:
-Qwen3 8B passed a vault-read test — it read a vault note and reported
-its contents exactly. So the bots run on Gemini 3 Flash (free tier) by
-default, and Qwen3 8B is the limit-free fallback when the free-tier cap
-is hit. It needs a 64K context Modelfile (`qwen3:8b-64k`) — stock Qwen3
-8B loads at 40,960 tokens and Hermes needs 64,000+. The lesson-note
-write on local is still unproven. Local Ollama is still great for plain
-chat and for anything that talks to Ollama directly (Open WebUI, n8n,
-Project Casefile).
+The bots run on Qwen3 8B locally (Ollama) by default — no API limits,
+and it reads the vault just like Gemini does (vault-read test passed
+Dec 3, 2026). The smaller local models can't run the mentors — they
+fumble Hermes's tool calls — so Qwen3 8B is the one. It needs a 64K
+context Modelfile (`qwen3:8b-64k`); stock Qwen3 8B loads at 40,960
+tokens and Hermes needs 64,000+. Gemini 3 Flash (free tier) is the
+fallback — stronger, and proven on the full lesson flow including the
+lesson-note write, which is still unproven on local. Local Ollama is
+still great for plain chat and for anything that talks to Ollama
+directly (Open WebUI, n8n, Project Casefile).
 
-Notes still go to Obsidian — the files stay local in the vault. Only the
-thinking runs on Google's servers, and free-tier prompts may be used for
-training.
+Notes still go to Obsidian — the files stay local in the vault. On the
+Gemini fallback, the thinking runs on Google's servers, and free-tier
+prompts may be used for training.
 
 Free-tier notes: `gemini-2.5-flash` is retired for new API users (Google
 returns HTTP 404). `gemini-3.8-flash` is the best free power at about 20
 requests a day; `gemini-3.5-flash-lite` is weaker but allows about 500 a
 day. Limits are per model per project, so splitting bots across models
 gives separate daily budgets. Check your real numbers at
-aistudio.google.com/rate-limit. If a cap is hit, flip the bot to Qwen3
-8B (`qwen3:8b-64k`) — it can read the vault, so it can keep teaching,
-not just plain chat.
+aistudio.google.com/rate-limit — Gemini 3 Flash measured Dec 3, 2026 at
+5 requests a minute, about 250K tokens a minute, and 20 requests a day,
+which is why the bots run local by default and keep Gemini as the
+fallback.
 
 The default Hermes profile (the one the Discord gateway talks to) runs
 `gemini-3-flash-preview` — a different profile, a different model ID.
 Don't copy one profile's model into the other.
 
-## Local models in Hermes (optional)
+## Local models in Hermes
 
-Hermes enforces a 64,000-token minimum context for reliable tool use. If
-you point a bot at Ollama anyway:
+The bots run on Qwen3 8B locally by default. Hermes enforces a
+64,000-token minimum context for reliable tool use, so the model needs
+the 64K build:
 
 - Endpoint: `http://localhost:11434` (Hermes appends `/v1` itself).
 - The model name must be exact, and the model needs at least 64K
