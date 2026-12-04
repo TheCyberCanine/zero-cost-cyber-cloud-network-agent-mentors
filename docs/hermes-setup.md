@@ -42,12 +42,18 @@ so back them up separately.
 
 ## Why Gemini, not a local model
 
-Local models chat fine, but they fumble Hermes's tool calls — and the
+Local models chat fine, but most fumble Hermes's tool calls — and the
 mentors depend on tool calls to read the vault and write lesson notes
 back. Gemma 3 4B doesn't support tools at all. Qwen3 4B and Qwen2.5 7B
-both mangled the tool-call format. So the bots run on Gemini 3 Flash
-(free tier); local Ollama is still great for plain chat and for anything
-that talks to Ollama directly (Open WebUI, n8n, Project Casefile).
+both mangled the tool-call format. One exception, tested Dec 3, 2026:
+Qwen3 8B passed a vault-read test — it read a vault note and reported
+its contents exactly. So the bots run on Gemini 3 Flash (free tier) by
+default, and Qwen3 8B is the limit-free fallback when the free-tier cap
+is hit. It needs a 64K context Modelfile (`qwen3:8b-64k`) — stock Qwen3
+8B loads at 40,960 tokens and Hermes needs 64,000+. The lesson-note
+write on local is still unproven. Local Ollama is still great for plain
+chat and for anything that talks to Ollama directly (Open WebUI, n8n,
+Project Casefile).
 
 Notes still go to Obsidian — the files stay local in the vault. Only the
 thinking runs on Google's servers, and free-tier prompts may be used for
@@ -58,8 +64,9 @@ returns HTTP 404). `gemini-3.8-flash` is the best free power at about 20
 requests a day; `gemini-3.5-flash-lite` is weaker but allows about 500 a
 day. Limits are per model per project, so splitting bots across models
 gives separate daily budgets. Check your real numbers at
-aistudio.google.com/rate-limit. If a cap is hit, flip the bot back to
-local for plain teaching.
+aistudio.google.com/rate-limit. If a cap is hit, flip the bot to Qwen3
+8B (`qwen3:8b-64k`) — it can read the vault, so it can keep teaching,
+not just plain chat.
 
 The default Hermes profile (the one the Discord gateway talks to) runs
 `gemini-3-flash-preview` — a different profile, a different model ID.
@@ -75,6 +82,11 @@ you point a bot at Ollama anyway:
   context — for Qwen2.5 7B that meant building a custom `qwen2.5:7b-64k`
   Modelfile, because the `OLLAMA_CONTEXT_LENGTH` env var doesn't override
   model defaults.
+- Qwen3 8B (tested Dec 3, 2026): build the 64K variant with
+  `ollama show qwen3:8b --modelfile > Modelfile.qwen3`, set
+  `PARAMETER num_ctx 65536` in it, then
+  `ollama create qwen3:8b-64k -f Modelfile.qwen3`. Point the bot at
+  `qwen3:8b-64k`.
 - Ollama has NO auth — never expose port 11434 via Cloudflare Tunnel or
   Tailscale serve.
 
