@@ -48,6 +48,8 @@ In Obsidian on your phone: Settings → Community plugins → Browse → search
 2. Paste in your Client ID and Client secret.
 3. Tap **Sign in with Google** and approve.
 
+Google may show an "Advanced → Go to (app name) (unsafe)" warning because the app is unverified — that's expected, not an error. Tap Advanced, then Go to keep signing in. You do not need to submit the app for verification.
+
 If you get **"Access blocked: dg0988.github.io has not completed the Google
 verification process... Error 403: access_denied"**, your account isn't on
 the test-user list yet. Add it under Auth Platform → Audience (step 3
