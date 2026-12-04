@@ -59,7 +59,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 
 - The mentor bots run on Qwen3 8B (`qwen3:8b-64k`) locally by default — no API limits, and it reads the vault just like Gemini does — with Gemini 3 Flash (free tier) as the fallback. Local Ollama is still great for plain chat and anything that talks to Ollama directly.
 - Small models can teach the basics fine, but they invent details on exact syntax — KQL, Mermaid, subnet math. Verify anything exact against the official source, even from a frontier model.
-- A 4B model fits a 10GB GPU easily at 64K context. A 7–8B model at 64K spills KV cache into system RAM — it still works, just slower as the chat grows.
+- Gemma 3 4B fits a 10GB GPU easily at 64K context. A 7–8B model at 64K spills KV cache into system RAM — it still works, just slower as the chat grows.
 - The cloud is the backup, not the thing apps read from. Apps read the local folder; sync just keeps that folder the same everywhere.
 - The Discord gateway only picks up a new token after a restart — the old process keeps running with the old config. And the model name has to be the exact lowercase API ID (`gemini-3-flash-preview`, not `Gemini-2.5-flash`) or Google rejects the request.
 
