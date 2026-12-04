@@ -32,7 +32,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 | Obsidian + Google Drive | The vault — one folder of Markdown notes; Drive is the source of truth | Free |
 | GSync | Syncs the Drive folder into Obsidian on iPhone. Needs your own Google Cloud OAuth client | Free |
 | Drive for Desktop | Mirrors the same folder to the PC, so desktop apps read the files straight off the disk | Free |
-| Hermes mentor bots | Three bots in Hermes Desktop (Bot Mode): Networking, Azure, and Cyber Mentors. Each reads the vault, writes lesson notes back, and runs on Gemini 3 Flash (free tier) — $0 in API credits. Setup: [docs/hermes-setup.md](docs/hermes-setup.md) | Free |
+| Hermes mentor bots | Three bots in Hermes Desktop (Bot Mode): Networking, Azure, and Cyber Mentors. Each reads the vault, writes lesson notes back, and runs on Qwen3 8B locally (Ollama) — $0, no API limits — with Gemini 3 Flash (free tier) as the fallback. Setup: [docs/hermes-setup.md](docs/hermes-setup.md) | Free |
 | Discord gateway | Talk to Hermes from Discord — DMs and @mentions in server channels. PC must be on; the gateway talks to the default profile, not the mentors | Free |
 | Gemini Notebook | Study notes as sources for audio overviews, study guides, and quizzing. It reads from the vault, never writes back | Free |
 | Bases dashboard | An Obsidian Bases dashboard: cert-path table, kanban board of certs by status, and a table of all vault notes — the file is [obsidian/Dashboard.base](obsidian/Dashboard.base), copy it into your vault root | Free |
@@ -57,7 +57,7 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 
 ## What I learned
 
-- The mentor bots run on Gemini 3 Flash (free tier) by default, with Qwen3 8B (`qwen3:8b-64k`) as the limit-free local fallback — it reads the vault just like Gemini does. Local Ollama is still great for plain chat and anything that talks to Ollama directly.
+- The mentor bots run on Qwen3 8B (`qwen3:8b-64k`) locally by default — no API limits, and it reads the vault just like Gemini does — with Gemini 3 Flash (free tier) as the fallback. Local Ollama is still great for plain chat and anything that talks to Ollama directly.
 - Small models can teach the basics fine, but they invent details on exact syntax — KQL, Mermaid, subnet math. Verify anything exact against the official source, even from a frontier model.
 - A 4B model fits a 10GB GPU easily at 64K context. A 7–8B model at 64K spills KV cache into system RAM — it still works, just slower as the chat grows.
 - The cloud is the backup, not the thing apps read from. Apps read the local folder; sync just keeps that folder the same everywhere.
