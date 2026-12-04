@@ -10,13 +10,17 @@ session.
 
 Phase 1 is SOC operations and identity. Phase 2 is securing Azure itself.
 
+Cert order: Network+ → SC-200 → SC-300 → AZ-104 → SC-500. SC-900 is read-only — read the material between SC-300 and AZ-104, don't take the exam.
+
 ## Model
 
-Runs on Gemini 3 Flash (`gemini-3.0-flash`, free tier) so teaching costs
-$0 in API credits. A frontier model handles the concepts fine — for KQL,
-policy JSON, CLI commands, and exact Entra steps, verify everything in the
-portal before trusting it. Local models chat fine but fumble Hermes's tool
-calls, so they can't read the vault — that's why the bot runs on Gemini.
+Runs on Qwen3 8B (`qwen3:8b-64k`, the 64K-context Modelfile build) locally
+by default — no API limits — with Gemini 3 Flash (`gemini-3.0-flash`, free
+tier) as the fallback. Qwen3 8B reads the vault fine (vault-read test passed
+Dec 3, 2026). Qwen3 8B handles the concepts fine — for KQL, policy JSON, CLI
+commands, and exact Entra steps, verify everything in the portal before
+trusting it. The smaller local models fumble Hermes's tool calls, so they
+can't run the mentors.
 
 ## Setup
 
@@ -28,7 +32,7 @@ calls, so they can't read the vault — that's why the bot runs on Gemini.
    read it.` — and switch on the built-in Obsidian skill for the bot.
    (The `.env` / `OBSIDIAN_VAULT_PATH` route is the CLI way; on Hermes
    Desktop the SOUL.md line is what works.)
-4. Pick Gemini 3 Flash as the bot's model.
+4. Pick `qwen3:8b-64k` (Ollama) as the bot's model — Gemini 3 Flash is the fallback. (Build the 64K variant first — see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
 
 ## Shared rules
 
@@ -54,6 +58,6 @@ still learning as experience I already have.
   workload security in SC-500.
 - SC-500 replaced AZ-500, so teach the current exam.
 - KQL, policy JSON, CLI commands, and exact Entra steps have to be right.
-  Even a frontier model will invent plausible-looking syntax that doesn't run —
+  Even Qwen3 8B will invent plausible-looking syntax that doesn't run —
   verify every one in the portal or against Microsoft Learn before trusting
   it.
