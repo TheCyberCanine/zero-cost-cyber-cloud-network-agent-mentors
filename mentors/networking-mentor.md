@@ -9,7 +9,7 @@ writes a short lesson note back into the vault after each session.
 ## Model
 
 Runs on Qwen3 8B (`qwen3:8b-64k`, the 64K-context Modelfile build) locally
-by default — no API limits — with Gemini 3 Flash (`gemini-3.0-flash`, free
+by default — no API limits — with Gemini 3 Flash (`gemini-3-flash-preview`, free
 tier) as the fallback. Qwen3 8B reads the vault fine (vault-read test passed
 Dec 3, 2026). The smaller local models fumble Hermes's tool calls — Gemma 3
 4B doesn't support tools at all, and Qwen3 4B and Qwen2.5 7B mangled the
