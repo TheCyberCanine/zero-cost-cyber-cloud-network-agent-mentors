@@ -23,7 +23,7 @@ so back them up separately.
 1. In Hermes Desktop, create a new Bot (Bot Mode is built in). Give it a
    name and a title.
 2. Paste the shared rules and the role prompt as the bot's
-   role/instructions. Mine are in [mentors/](mentors/) — one file per bot.
+   role/instructions. Mine are in [mentors/](../mentors/) — one file per bot.
 3. Point the bot at your vault: put this line at the top of the bot's
    SOUL.md, with your own vault path:
 
@@ -46,7 +46,7 @@ so back them up separately.
    - API Mode: Chat Completions
    - Paste your Google AI Studio API key into Hermes. Never paste it in
      chat or put it in a repo.
-   - Model: `gemini-3.0-flash` ("Gemini 3 Flash - Preview" in Hermes).
+   - Model: `gemini-3-flash-preview` ("Gemini 3 Flash - Preview" in Hermes).
 
 ## Why Qwen3 8B, with Gemini as the fallback
 
@@ -65,17 +65,13 @@ Notes still go to Obsidian — the files stay local in the vault. On the
 Gemini fallback, the thinking runs on Google's servers, and free-tier
 prompts may be used for training.
 
-Free-tier notes: `gemini-2.5-flash` is retired for new API users (Google
-returns HTTP 404). `gemini-3.8-flash` is the best free power at about 20
-requests a day; `gemini-3.5-flash-lite` is weaker but allows about 500 a
-day. Limits are per model per project, so splitting bots across models
-gives separate daily budgets. Check your real numbers at
-aistudio.google.com/rate-limit — Gemini 3 Flash measured Dec 3, 2026 at
-5 requests a minute, about 250K tokens a minute, and 20 requests a day,
-which is why the bots run local by default and keep Gemini as the
-fallback. If the Gemini fallback gets used a lot, `gemini-3.5-flash-lite`
-is the practical pick — about 500 requests a day, 25x the budget, weaker
-but fine for teaching.
+Free-tier notes: the fallback is Gemini 3 Flash (`gemini-3-flash-preview`), measured Dec 3, 2026 at 5 requests a minute, about 250K tokens a minute, and 20 requests a day — which is why the bots run local by default and keep Gemini as the fallback. `gemini-2.5-flash` was retired Dec 1, 2026; requests auto-route to `gemini-3.5-flash-lite`. Limits are per model per project, so splitting bots across models gives separate daily budgets. Check your real numbers at aistudio.google.com/rate-limit.
+
+| Model | Free-tier limit | Role |
+| --- | --- | --- |
+| `gemini-3-flash-preview` | 5 RPM / ~250K TPM / 20 RPD (measured Dec 3, 2026) | The fallback |
+| `gemini-3.8-flash` | Check at aistudio.google.com/rate-limit | Alternative — more power than 3 Flash |
+| `gemini-3.5-flash-lite` | Check at aistudio.google.com/rate-limit | Alternative — lighter; good if the fallback gets used a lot |
 
 The default Hermes profile (the one the Discord gateway talks to) runs
 `gemini-3-flash-preview` — a different profile, a different model ID.
@@ -83,39 +79,24 @@ Don't copy one profile's model into the other.
 
 ## Local models in Hermes
 
-The bots run on Qwen3 8B locally by default. Hermes enforces a
-64,000-token minimum context for reliable tool use, so the model needs
-the 64K build:
+Ollama's library lists 4,800+ models; Hermes runs one at a time, so the
+library size is not the bottleneck — the hardware is. The 8B models run
+on this PC; anything bigger would need a server with a serious GPU.
 
-- Endpoint: `http://localhost:11434` (Hermes appends `/v1` itself).
-- The model name must be exact, and the model needs at least 64K
-  context — for Qwen2.5 7B that meant building a custom `qwen2.5:7b-64k`
-  Modelfile, because the `OLLAMA_CONTEXT_LENGTH` env var doesn't override
-  model defaults.
-- Qwen3 8B (tested Dec 3, 2026): build the 64K variant with
-  `ollama show qwen3:8b --modelfile > Modelfile.qwen3`, set
-  `PARAMETER num_ctx 65536` in it, then
-  `ollama create qwen3:8b-64k -f Modelfile.qwen3`. Point the bot at
-  `qwen3:8b-64k`.
-- Ollama has NO auth — never expose port 11434 via Cloudflare Tunnel or
-  Tailscale serve.
+Hermes's built-in provider list includes local options such as LM
+Studio and llama.cpp, and Ollama itself is the pick here. The mentor
+bots use Ollama, and that's the setup these docs describe.
 
-## Back up the brains
+## Back up Hermes before you touch anything
 
-Run:
+Hermes updates have wiped profiles before (the 2026-07-12 incident).
+Before an update: back up `%LOCALAPPDATA%\hermes` — profiles, prompts,
+settings, memory, everything.
 
-hermes backup
+## Moving a bot to a new PC
 
-That makes a zip of the Hermes data folder. It contains credentials (API
-keys, the Discord token), so **never upload it to the cloud unencrypted**
-— encrypt it first with 7-Zip AES-256 and a strong password, then upload.
-
-## Moving Hermes off the C: drive
-
-The order that keeps it safe:
-
-1. Pin the external drive's letter first (Disk Management → Change Drive
-   Letter). Windows hands USB drives whatever letter is free, so the
-   letter can change and break Hermes's paths.
-2. Run `hermes backup` (and encrypt it, above).
-3. Copy the Hermes folder to the external drive, set `HERMES_HOME` to the copy, restart Hermes and check the bots and chats are intact — only then delete the C: copy. Never cut-and-paste.
+The brain lives in the Hermes data folder (`%LOCALAPPDATA%\hermes` by
+default, or wherever `HERMES_HOME` points), not in the vault. Copy that
+folder across, install Hermes, and sign in the same way. The vault
+follows through Obsidian Sync / Google Drive — the brain doesn't, so it
+travels separately.
