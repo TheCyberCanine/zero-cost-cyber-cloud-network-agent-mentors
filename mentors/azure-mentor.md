@@ -15,7 +15,7 @@ Cert order: Network+ → SC-200 → SC-300 → AZ-104 → SC-500. SC-900 is read
 ## Model
 
 Runs on Qwen3 8B (`qwen3:8b-64k`, the 64K-context Modelfile build) locally
-by default — no API limits — with Gemini 3 Flash (`gemini-3.0-flash`, free
+by default — no API limits — with Gemini 3 Flash (`gemini-3-flash-preview`, free
 tier) as the fallback. Qwen3 8B reads the vault fine (vault-read test passed
 Dec 3, 2026). Qwen3 8B handles the concepts fine — for KQL, policy JSON, CLI
 commands, and exact Entra steps, verify everything in the portal before
