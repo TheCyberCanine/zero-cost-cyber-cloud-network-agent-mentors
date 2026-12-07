@@ -1,4 +1,4 @@
-# Zero Cost Cyber Agent Mentor
+# Zero Cost Cyber Cloud Network Agent Mentors
 
 I couldn't afford another subscription, so I built my own study system for $0.
 
