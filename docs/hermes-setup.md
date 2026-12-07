@@ -79,24 +79,39 @@ Don't copy one profile's model into the other.
 
 ## Local models in Hermes
 
-Ollama's library lists 4,800+ models; Hermes runs one at a time, so the
-library size is not the bottleneck — the hardware is. The 8B models run
-on this PC; anything bigger would need a server with a serious GPU.
+The bots run on Qwen3 8B locally by default. Hermes enforces a
+64,000-token minimum context for reliable tool use, so the model needs
+the 64K build:
 
-Hermes's built-in provider list includes local options such as LM
-Studio and llama.cpp, and Ollama itself is the pick here. The mentor
-bots use Ollama, and that's the setup these docs describe.
+- Endpoint: `http://localhost:11434` (Hermes appends `/v1` itself).
+- The model name must be exact, and the model needs at least 64k
+  context — for Qwen2.5 7B that meant building a custom `qwen2.5:7b-64k`
+  Modelfile, because the `OLLAMA_CONTEXT_LENGTH` env var doesn't override
+  model defaults.
+- Qwen3 8B (tested Dec 3, 2026): build the 64K variant with
+  `ollama show qwen3:8b --modelfile > Modelfile.qwen3`, set
+  `PARAMETER num_ctx 65536` in it, then
+  `ollama create qwen3:8b-64k -f Modelfile.qwen3`. Point the bot at
+  `qwen3:8b-64k`.
+- Ollama has NO auth — never expose port 11434 via Cloudflare Tunnel or
+  Tailscale serve.
 
-## Back up Hermes before you touch anything
+## Back up the brains
 
-Hermes updates have wiped profiles before (the 2026-07-12 incident).
-Before an update: back up `%LOCALAPPDATA%\hermes` — profiles, prompts,
-settings, memory, everything.
+Run:
 
-## Moving a bot to a new PC
+hermes backup
 
-The brain lives in the Hermes data folder (`%LOCALAPPDATA%\hermes` by
-default, or wherever `HERMES_HOME` points), not in the vault. Copy that
-folder across, install Hermes, and sign in the same way. The vault
-follows through Obsidian Sync / Google Drive — the brain doesn't, so it
-travels separately.
+That makes a zip of the Hermes data folder. It contains credentials (API
+keys, the Discord token), so **never upload it to the cloud unencrypted**
+— encrypt it first with 7-Zip AES-256 and a strong password, then upload.
+
+## Moving Hermes off the C: drive
+
+The order that keeps it safe:
+
+1. Pin the external drive's letter first (Disk Management → Change Drive
+   Letter). Windows hands USB drives whatever letter is free, so the
+   letter can change and break Hermes's paths.
+2. Run `hermes backup` (and encrypt it, above).
+3. Copy the Hermes folder to the external drive, set `HERMES_HOME` to the copy, restart Hermes and check the bots and chats are intact — only then delete the C: copy. Never cut-and-paste.
