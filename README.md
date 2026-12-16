@@ -9,8 +9,8 @@ actually teaches me instead of just storing files.
 So I built it out of free tools: an Obsidian vault, Google Drive, an AI agent
 that lives on my PC, and three mentor bots that teach from my own notes.
 
-This repo documents **how the stack was built**. It does not contain my notes —
-no career profile, goals, or personal information. Just the build.
+This repo documents **how the stack was built**. It does not contain my notes.
+No career profile, goals, or personal information. Just the build.
 
 ## How it fits together
 
@@ -29,39 +29,39 @@ on my PC, it uploads to Drive, and it shows up on my phone.
 
 | Piece | What it does | Cost |
 |---|---|---|
-| Obsidian + Google Drive | The vault — one folder of Markdown notes; Drive is the source of truth | Free |
+| Obsidian + Google Drive | The vault: one folder of Markdown notes; Drive is the source of truth | Free |
 | GSync | Syncs the Drive folder into Obsidian on iPhone. Needs your own Google Cloud OAuth client | Free |
 | Drive for Desktop | Mirrors the same folder to the PC, so desktop apps read the files straight off the disk | Free |
-| Hermes mentor bots | Three bots in Hermes Desktop (Bot Mode): Networking, Azure, and Cyber Mentors. Each reads the vault, writes lesson notes back, and runs on Qwen3 8B locally (Ollama) — $0, no API limits — with Gemini 3 Flash (free tier) as the fallback. Setup: [docs/hermes-setup.md](docs/hermes-setup.md) | Free |
-| Discord gateway | Talk to Hermes from Discord — DMs and @mentions in server channels. PC must be on; the gateway talks to the default profile, not the mentors | Free |
+| Hermes mentor bots | Three bots in Hermes Desktop (Bot Mode): Networking, Azure, and Cyber Mentors. Each reads the vault, writes lesson notes back, and runs on Qwen3 8B locally (Ollama) for $0 with no API limits, with Gemini 3 Flash (free tier) as the fallback. Setup: [docs/hermes-setup.md](docs/hermes-setup.md) | Free |
+| Discord gateway | Talk to Hermes from Discord: DMs and @mentions in server channels. PC must be on; the gateway talks to the default profile, not the mentors | Free |
 | Gemini Notebook | Study notes as sources for audio overviews, study guides, and quizzing. It reads from the vault, never writes back | Free |
-| Bases dashboard | An Obsidian Bases dashboard: cert-path table, kanban board of certs by status, and a table of all vault notes — the file is [obsidian/Dashboard.base](obsidian/Dashboard.base), copy it into your vault root | Free |
+| Bases dashboard | An Obsidian Bases dashboard: cert-path table, kanban board of certs by status, and a table of all vault notes. The file is [obsidian/Dashboard.base](obsidian/Dashboard.base), copy it into your vault root | Free |
 
 ## The rules that keep it working
 
 - **One folder, one truth.** Everything reads and writes the same vault folder. A second copy anywhere means two versions drifting apart.
 - **One sync method per device.** PC is Drive for Desktop only, phone is GSync only. Never run both on the same device against the same folder.
 - **Google Docs copies are for reading only.** Edits there don't flow back into the vault.
-- **The bots' brains live outside the vault**, in the Hermes data folder. Only the lesson notes they write go into the vault — so back the brains up separately with `hermes backup`.
+- **The bots' brains live outside the vault**, in the Hermes data folder. Only the lesson notes they write go into the vault, so back the brains up separately with `hermes backup`.
 
 ## How I built it
 
 1. Created the vault folder in Google Drive and seeded it with starter notes.
 2. Set up a Google Cloud project for GSync: enabled the Drive API, created an OAuth consent screen, created a Web application OAuth client with GSync's redirect URI, and added myself as a test user. Publish the app under Audience, or Google logs you out every 7 days. Full walkthrough: [docs/gsync-setup.md](docs/gsync-setup.md).
 3. Installed GSync on iPhone, signed in with the OAuth client, set the Drive folder, first sync.
-4. Opened the vault on PC via Drive for Desktop — Mirror files, not Stream, because local apps need the real files on disk.
-5. Set up Hermes Desktop and designed the mentor bots — full Hermes walkthrough: [docs/hermes-setup.md](docs/hermes-setup.md). Wrote their role prompts — [Networking Mentor](mentors/networking-mentor.md), [Azure Mentor](mentors/azure-mentor.md), and [Cyber Mentor](mentors/cyber-mentor.md). Each bot reads the vault first, teaches one step at a time, and writes a lesson note back after each session.
-6. Built the Bases dashboard (cert path table, cert board, vault notes) — the file is [obsidian/Dashboard.base](obsidian/Dashboard.base).
+4. Opened the vault on PC via Drive for Desktop. Mirror files, not Stream, because local apps need the real files on disk.
+5. Set up Hermes Desktop and designed the mentor bots. Full Hermes walkthrough: [docs/hermes-setup.md](docs/hermes-setup.md). Wrote their role prompts: [Networking Mentor](mentors/networking-mentor.md), [Azure Mentor](mentors/azure-mentor.md), and [Cyber Mentor](mentors/cyber-mentor.md). Each bot reads the vault first, teaches one step at a time, and writes a lesson note back after each session.
+6. Built the Bases dashboard (cert path table, cert board, vault notes). The file is [obsidian/Dashboard.base](obsidian/Dashboard.base).
 7. Created a Gemini Notebook, reserved for study notes.
 8. Set up the Discord gateway so I can talk to Hermes from my phone: created a Discord application and bot, ran `hermes gateway setup`, started the gateway. Full walkthrough: [docs/discord-gateway.md](docs/discord-gateway.md).
 
 ## What I learned
 
-- The mentor bots run on Qwen3 8B (`qwen3:8b-64k`) locally by default — no API limits, and it reads the vault just like Gemini does — with Gemini 3 Flash (free tier) as the fallback. Local Ollama is still great for plain chat and anything that talks to Ollama directly.
-- Small models can teach the basics fine, but they invent details on exact syntax — KQL, Mermaid, subnet math. Verify anything exact against the official source, even from a frontier model.
-- Gemma 3 4B fits a 10GB GPU easily at 64K context. A 7–8B model at 64K spills KV cache into system RAM — it still works, just slower as the chat grows.
+- The mentor bots run on Qwen3 8B (`qwen3:8b-64k`) locally by default, with no API limits, and it reads the vault just like Gemini does. Gemini 3 Flash (free tier) is the fallback. Local Ollama is still great for plain chat and anything that talks to Ollama directly.
+- Small models can teach the basics fine, but they invent details on exact syntax: KQL, Mermaid, subnet math. Verify anything exact against the official source, even from a frontier model.
+- Gemma 3 4B fits a 10GB GPU easily at 64K context. A 7–8B model at 64K spills KV cache into system RAM. It still works, just slower as the chat grows.
 - The cloud is the backup, not the thing apps read from. Apps read the local folder; sync just keeps that folder the same everywhere.
-- The Discord gateway only picks up a new token after a restart — the old process keeps running with the old config. And the model name has to be the exact lowercase API ID (`gemini-3-flash-preview`, not `Gemini-2.5-flash`) or Google rejects the request.
+- The Discord gateway only picks up a new token after a restart. The old process keeps running with the old config. And the model name has to be the exact lowercase API ID (`gemini-3-flash-preview`, not `Gemini-2.5-flash`) or Google rejects the request.
 
 ## Cost
 
