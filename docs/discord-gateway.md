@@ -1,10 +1,10 @@
 # Discord gateway
 
-Talk to Hermes from Discord — from my phone, anywhere — instead of only
+Talk to Hermes from Discord, from my phone, anywhere, instead of only
 from Hermes Desktop on my PC.
 
 The bot is Hermes_Bot. It talks to the **default Hermes profile**, not the
-mentor bots — the mentors are separate profiles in Hermes Desktop. DMs work,
+mentor bots. The mentors are separate profiles in Hermes Desktop. DMs work,
 and so do server channels when you @mention the bot.
 
 The PC has to stay on. The gateway runs on it, and closing the terminal
@@ -16,7 +16,7 @@ stops the gateway.
 2. Bot page → turn on **Message Content Intent** and **Server Members
    Intent** → Save Changes.
 3. Bot page → **Reset Token** → copy the token. Never paste it in chat or
-   put it in the repo — it goes straight into the gateway setup.
+   put it in the repo. It goes straight into the gateway setup.
 4. Optional: change the bot username on the Bot page (lowercase, 2–32
    characters, letters, numbers, underscores, periods).
 5. On the PC, run:
@@ -24,7 +24,7 @@ stops the gateway.
    hermes gateway setup
 
    Pick Discord, paste the token when asked. When it asks who to allow,
-   allow yourself — your Discord user ID (Settings → Advanced → Developer
+   allow yourself: your Discord user ID (Settings → Advanced → Developer
    Mode on, then right-click your name → Copy User ID). Leave the home
    channel empty; set it later with `/sethome` in a Discord channel once
    the bot is running.
@@ -37,10 +37,10 @@ stops the gateway.
 
 ## Commands in Discord
 
-- `/new` — start a clean session (also the fix for a stale or broken
+- `/new`: start a clean session (also the fix for a stale or broken
   session).
-- `/model` — switch models.
-- `/sethome` — make the current chat the home channel. Cron job results
+- `/model`: switch models.
+- `/sethome`: make the current chat the home channel. Cron job results
   and cross-platform messages get delivered there.
 
 ## Gotchas I hit
@@ -55,10 +55,10 @@ stops the gateway.
   works. (2.5-flash was retired Dec 1, 2026, so don't use it
   anyway.) The mentors run `qwen3:8b-64k` locally; Gemini 3 Flash
   (`gemini-3-flash-preview`) is their fallback. The default profile runs
-  `gemini-3-flash-preview` — a different profile, a different model ID,
+  `gemini-3-flash-preview`: a different profile, a different model ID,
   so don't copy one into the other.
 - **Gateway chats don't show in Hermes Desktop.** Sessions are separate
-  per surface — a Discord conversation lives in Discord, a Desktop
+  per surface. A Discord conversation lives in Discord, a Desktop
   conversation lives in Desktop. The profile's memory is shared, but the
   threads aren't. Don't run the same conversation in both places at once.
-- **Free-tier caps are per model, per project.** The default chat runs through the Nous Portal, so it doesn't touch your Google budget at all; the mentors run locally on Qwen, so they don't either — only the Gemini fallback draws from the 20-requests-a-day cap; check the real numbers at aistudio.google.com/rate-limit.
+- **Free-tier caps are per model, per project.** The default chat runs through the Nous Portal, so it doesn't touch your Google budget at all; the mentors run locally on Qwen, so they don't either. Only the Gemini fallback draws from the 20-requests-a-day cap; check the real numbers at aistudio.google.com/rate-limit.
