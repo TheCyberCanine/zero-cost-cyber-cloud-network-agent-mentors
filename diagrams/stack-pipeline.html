@@ -64,7 +64,7 @@
     }
     /* Token path: Obsidian (PC) -> Drive for Desktop -> Google Drive ->
        GSync -> Google Drive -> Muse -> Google Drive -> Drive for Desktop ->
-       Hermes -> Discord.
+       Hermes -> optional chat gateway.
        Keyframe stops are proportional to segment length (total 2640 units)
        so the dot travels at constant speed. */
     @keyframes token-flow {
@@ -114,7 +114,7 @@
     <div class="diagram-container">
       <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stack-pipeline-title stack-pipeline-desc">
         <title id="stack-pipeline-title">My $0 study stack</title>
-        <desc id="stack-pipeline-desc">Notes sync between Obsidian, Google Drive, GSync, Hermes mentor bots, Muse, Gemini Notebook, and Discord.</desc>
+        <desc id="stack-pipeline-desc">Notes sync between Obsidian, Google Drive, GSync, Hermes mentor bots, Muse, Gemini Notebook, and an optional chat gateway.</desc>
         <defs>
           <marker id="stack-pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
             <polygon points="0 0, 8 3, 0 6" fill="#8b949e"/>
@@ -134,10 +134,10 @@
         <!-- Zones -->
         <rect x="40" y="88" width="280" height="312" rx="8" fill="rgba(230,237,243,0.02)" stroke="rgba(230,237,243,0.10)" stroke-width="0.8"/>
         <rect x="52" y="92" width="36" height="12" rx="2" fill="#0d1117"/>
-        <text x="70" y="101" fill="#7d8590" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">MY PC</text>
+        <text x="70" y="101" fill="#7d8590" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">DESKTOP</text>
         <rect x="680" y="88" width="240" height="232" rx="8" fill="rgba(230,237,243,0.02)" stroke="rgba(230,237,243,0.10)" stroke-width="0.8"/>
         <rect x="692" y="92" width="56" height="12" rx="2" fill="#0d1117"/>
-        <text x="720" y="101" fill="#7d8590" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">MY PHONE</text>
+        <text x="720" y="101" fill="#7d8590" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">PHONE</text>
 
         <!-- Connectors (drawn before nodes) -->
         <!-- Drive for Desktop <-> Obsidian (PC) -->
@@ -154,7 +154,7 @@
         <path d="M 540,256 V 380 Q 540,388 548,388 H 704" fill="none" stroke="#8b949e" stroke-width="1.2" marker-start="url(#stack-pipeline-arrow-rev)" marker-end="url(#stack-pipeline-arrow)"/>
         <!-- Google Drive -> Gemini Notebook (one way: reads) -->
         <path d="M 500,256 V 460 Q 500,468 508,468 H 704" fill="none" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#stack-pipeline-arrow-link)"/>
-        <!-- Hermes <-> Discord -->
+        <!-- Hermes <-> chat gateway -->
         <line x1="180" y1="336" x2="180" y2="440" stroke="#8b949e" stroke-width="1.2" marker-start="url(#stack-pipeline-arrow-rev)" marker-end="url(#stack-pipeline-arrow)"/>
 
         <!-- Nodes -->
@@ -162,7 +162,7 @@
           <rect x="64" y="120" width="232" height="56" rx="6" fill="#0d1117"/>
           <rect x="64" y="120" width="232" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
           <text x="180" y="144" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Obsidian</text>
-          <text x="180" y="160" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">notes · my PC</text>
+          <text x="180" y="160" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">notes · desktop</text>
         </g>
         <g>
           <rect x="64" y="200" width="232" height="56" rx="6" fill="#0d1117"/>
@@ -174,7 +174,7 @@
           <rect x="64" y="280" width="232" height="56" rx="6" fill="#0d1117"/>
           <rect x="64" y="280" width="232" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
           <text x="180" y="304" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Hermes</text>
-          <text x="180" y="320" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">mentor bots + Discord</text>
+          <text x="180" y="320" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">mentor bots + gateway</text>
         </g>
         <g data-motion-item data-step="1" aria-label="Step 1: Google Drive holds the vault, the source of truth">
           <rect x="400" y="200" width="200" height="56" rx="6" fill="#0d1117"/>
@@ -186,19 +186,19 @@
           <rect x="704" y="120" width="192" height="56" rx="6" fill="#0d1117"/>
           <rect x="704" y="120" width="192" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
           <text x="800" y="144" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">GSync</text>
-          <text x="800" y="160" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">syncs Drive to iPhone</text>
+          <text x="800" y="160" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">syncs Drive to phone</text>
         </g>
         <g>
           <rect x="704" y="200" width="192" height="56" rx="6" fill="#0d1117"/>
           <rect x="704" y="200" width="192" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
           <text x="800" y="224" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Obsidian</text>
-          <text x="800" y="240" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">notes · my phone</text>
+          <text x="800" y="240" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">notes · phone</text>
         </g>
         <g>
           <rect x="704" y="360" width="192" height="56" rx="6" fill="#0d1117"/>
           <rect x="704" y="360" width="192" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
           <text x="800" y="384" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Muse</text>
-          <text x="800" y="400" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">my AI assistant</text>
+          <text x="800" y="400" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">AI assistant</text>
         </g>
         <g>
           <rect x="704" y="440" width="192" height="56" rx="6" fill="#0d1117"/>
@@ -209,8 +209,8 @@
         <g>
           <rect x="64" y="440" width="232" height="56" rx="6" fill="#0d1117"/>
           <rect x="64" y="440" width="232" height="56" rx="6" fill="#161b22" stroke="rgba(230,237,243,0.25)" stroke-width="1"/>
-          <text x="180" y="464" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Discord</text>
-          <text x="180" y="480" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">Hermes_Bot</text>
+          <text x="180" y="464" text-anchor="middle" fill="#e6edf3" font-family="'Geist', sans-serif" font-size="12" font-weight="600">Chat gateway</text>
+          <text x="180" y="480" text-anchor="middle" fill="#8b949e" font-family="'Geist Mono', monospace" font-size="9">optional</text>
         </g>
 
         <!-- Flow token: one decorative dot riding the sync path. -->
