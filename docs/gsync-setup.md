@@ -1,7 +1,7 @@
 # Syncing an Obsidian vault to Google Drive with GSync
 
 GSync is a free community Obsidian plugin that syncs a vault with a Google
-Drive folder, two ways. I use it to edit my vault from my iPhone. It needs
+Drive folder, two ways, so you can edit your vault from your phone. It needs
 your own Google Cloud OAuth client. That's the fiddly part, and this guide
 covers it end to end.
 
@@ -10,7 +10,7 @@ Plugin page: https://community.obsidian.md/plugins/gsync
 ## What you need
 
 - A Google account
-- Obsidian on your iPhone (or Android)
+- Obsidian on your phone
 - A folder in Google Drive holding your vault
 
 ## Part 1: Make a Google Cloud OAuth client
@@ -65,7 +65,7 @@ revoke access anytime in your Google Account settings.
 ## Part 4: Point it at your vault
 
 Set the **Google Drive folder** field to your vault folder's name, exactly
-as it appears in Drive (for example, `Muse Vault`). Don't use the "More
+as it appears in Drive (for example, `My Vault`). Don't use the "More
 folders" folder-pair field for your main vault. That's for syncing extra
 folders.
 
@@ -75,8 +75,8 @@ on until it finishes.
 ## Rules that keep it working
 
 - **One sync method per device.** If a device's vault lives inside Drive for
-  Desktop, don't also run GSync on that device against the same folder. My
-  setup: PC uses Drive for Desktop, phone uses GSync.
+  Desktop, don't also run GSync on that device against the same folder. A
+  common split: desktop uses Drive for Desktop, phone uses GSync.
 - **Conflicts are safe.** If the same note changes in two places, GSync
   keeps the local version and saves the Drive version as
   `note (conflict YYYY-MM-DD HHmm).md`. Nothing is lost; you pick the winner.
