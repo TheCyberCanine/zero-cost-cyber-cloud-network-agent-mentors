@@ -11,6 +11,8 @@ that lives on my PC, and three mentor bots that teach from my own notes.
 
 This repo documents **how the stack was built**, with the mentor prompts written as reusable templates. Fill in the placeholders with your own notes, folders, and study topics. It does not contain anyone's actual notes.
 
+**The mentors:** [Networking](mentors/networking-mentor.md) · [Azure](mentors/azure-mentor.md) · [Cyber](mentors/cyber-mentor.md)
+
 ## How it fits together
 
 One folder is the center of everything: the vault folder in Google Drive.
