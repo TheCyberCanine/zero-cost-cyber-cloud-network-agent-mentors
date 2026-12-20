@@ -13,6 +13,8 @@ This repo documents **how the stack was built**, with the mentor prompts written
 
 **The mentors:** [Networking](mentors/networking-mentor.md) · [Azure](mentors/azure-mentor.md) · [Cyber](mentors/cyber-mentor.md)
 
+**Setup guides:** [Hermes](docs/hermes-setup.md) · [GSync](docs/gsync-setup.md) · [Dashboard](obsidian/Dashboard.base)
+
 ## How it fits together
 
 One folder is the center of everything: the vault folder in Google Drive.
