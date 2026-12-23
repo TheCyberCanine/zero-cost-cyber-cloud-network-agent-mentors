@@ -1,7 +1,14 @@
 remote_theme: "mmistakes/minimal-mistakes@4.28.0"
 minimal_mistakes_skin: dark
+title: " "
 description: I built my own study system for $0. An Obsidian vault, Google Drive, an AI agent that lives on my PC, and three mentor bots that teach from my own notes.
 plugins:
   - jekyll-include-cache
 author:
   name: Connor Gibson
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
