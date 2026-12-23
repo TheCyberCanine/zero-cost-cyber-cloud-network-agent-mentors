@@ -2,8 +2,8 @@
 
 ![Networking Mentor avatar](assets/networking-mentor.png)
 
-A Hermes mentor bot that teaches CompTIA Network+ (N10-009) from the basics.
-It runs as a Bot in Hermes Desktop, reads an Obsidian vault for context, and
+A Hermes mentor agent that teaches CompTIA Network+ (N10-009) from the basics.
+It runs as an agent in Hermes Desktop, reads an Obsidian vault for context, and
 writes a short lesson note back into the vault after each session.
 
 ## Model
@@ -17,18 +17,18 @@ anything that talks to Ollama directly.
 ## Setup
 
 1. In Hermes Desktop, create a new Bot (Bot Mode is built in).
-2. Paste the shared rules and the role prompt below as the bot's
+2. Paste the shared rules and the role prompt below as the agent's
    role/instructions.
-3. Point the bot at your vault: put this line at the top of the bot's
+3. Point the agent at your vault: put this line at the top of the agent's
    SOUL.md: `My Obsidian vault is at <path>. Use the Obsidian skill to
-   read it.` Then switch on the built-in Obsidian skill for the bot.
+   read it.` Then switch on the built-in Obsidian skill for the agent.
    (The `.env` / `OBSIDIAN_VAULT_PATH` route is the CLI way; on Hermes
    Desktop the SOUL.md line is what works.)
-4. Pick `qwen3:8b-64k` (Ollama) as the bot's model. Gemini 3 Flash is the fallback. (Build the 64K variant first: see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
+4. Pick `qwen3:8b-64k` (Ollama) as the agent's model. Gemini 3 Flash is the fallback. (Build the 64K variant first: see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
 
 ## Shared rules
 
-These apply to every mentor bot. They assume a vault with a few notes about
+These apply to every mentor agent. They assume a vault with a few notes about
 you. Change the file names to match your own.
 
 - My Obsidian vault is at `<path>`. Use the Obsidian skill to read it.
@@ -69,7 +69,7 @@ you. Change the file names to match your own.
 
 ## Notes
 
-- The bot writes lesson notes to `<your subject folder>` in the vault.
+- The agent writes lesson notes to `<your subject folder>` in the vault.
 - Teaching order: my home setup first, textbook second. Subnetting is taught
   from the house analogy first; binary math comes later.
-- The bot runs on Qwen3 8B locally now, but exact syntax still needs checking. If it gives you a number or a command, verify it against the official source before trusting it.
+- The agent runs on Qwen3 8B locally now, but exact syntax still needs checking. If it gives you a number or a command, verify it against the official source before trusting it.
