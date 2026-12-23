@@ -15,6 +15,10 @@ This repo documents **how the stack was built**, with the mentor prompts written
 
 **Setup guides:** [Hermes](docs/hermes-setup.md) · [GSync](docs/gsync-setup.md) · [Dashboard](obsidian/Dashboard.base)
 
+## Microsoft Learn MCP
+
+The Azure mentor is connected to Microsoft's official Learn MCP server (https://learn.microsoft.com/api/mcp) over Streamable HTTP. It has three read-only tools: microsoft_docs_search, microsoft_docs_fetch, and microsoft_code_sample_search. The model runs locally (qwen3:8b via Ollama); only docs search queries leave the machine. Tested on Conditional Access policy evaluation and Entra Privileged Identity Management, with citations to the Microsoft Learn pages used.
+
 ## How it fits together
 
 One folder is the center of everything: the vault folder in Google Drive.
