@@ -5,7 +5,7 @@ host computer. This walkthrough uses Discord as the example; adapt it to
 whatever gateway you prefer.
 
 Name the bot whatever you like. It talks to the **default Hermes profile**, not the
-mentor bots. The mentors are separate profiles in Hermes Desktop. DMs work,
+mentor agents. The mentors are separate profiles in Hermes Desktop. DMs work,
 and so do server channels when you @mention the bot.
 
 The host computer has to stay on. The gateway runs on it, and closing the
