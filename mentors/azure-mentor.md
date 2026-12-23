@@ -2,8 +2,8 @@
 
 ![Azure Mentor avatar](assets/azure-mentor.png)
 
-A Hermes mentor bot that teaches Microsoft cloud security topics: SOC
-operations, identity, and securing Azure itself. It runs as a Bot in Hermes
+A Hermes mentor agent that teaches Microsoft cloud security topics: SOC
+operations, identity, and securing Azure itself. It runs as an agent in Hermes
 Desktop, reads an Obsidian vault for context, and writes a short lesson note
 back into the vault after each session. Fill in the placeholders with the
 topics and source notes you are working through.
@@ -19,14 +19,14 @@ everything in the portal before trusting it.
 ## Setup
 
 1. In Hermes Desktop, create a new Bot (Bot Mode is built in).
-2. Paste the shared rules and the role prompt below as the bot's
+2. Paste the shared rules and the role prompt below as the agent's
    role/instructions.
-3. Point the bot at your vault: put this line at the top of the bot's
+3. Point the agent at your vault: put this line at the top of the agent's
    SOUL.md: `My Obsidian vault is at <path>. Use the Obsidian skill to
-   read it.` Then switch on the built-in Obsidian skill for the bot.
+   read it.` Then switch on the built-in Obsidian skill for the agent.
    (The `.env` / `OBSIDIAN_VAULT_PATH` route is the CLI way; on Hermes
    Desktop the SOUL.md line is what works.)
-4. Pick `qwen3:8b-64k` (Ollama) as the bot's model. Gemini 3 Flash is the fallback. (Build the 64K variant first: see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
+4. Pick `qwen3:8b-64k` (Ollama) as the agent's model. Gemini 3 Flash is the fallback. (Build the 64K variant first: see hermes-setup.md. Stock Qwen3 8B only loads 40,960 tokens and Hermes needs 64,000+.)
 
 ## Shared rules
 
@@ -44,7 +44,7 @@ still learning as experience I already have.
 
 ## Notes
 
-- The bot writes lesson notes to `<your subject folder>` in the vault.
+- The agent writes lesson notes to `<your subject folder>` in the vault.
 - Sentinel is taught in the Defender portal. The Azure portal experience
   ends March 31, 2027.
 - Entra Agent ID shows up in two places: agent identity, and AI workload
