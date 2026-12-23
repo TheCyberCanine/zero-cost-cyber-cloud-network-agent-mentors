@@ -62,7 +62,7 @@ Notes still go to Obsidian. The files stay local in the vault. On the
 Gemini fallback, the thinking runs on Google's servers, and free-tier
 prompts may be used for training.
 
-Free-tier notes: the fallback is Gemini 3 Flash (`gemini-3-flash-preview`), about 5 requests a minute, about 250K tokens a minute, and 20 requests a day, which is why The agents run local by default and keep Gemini as the fallback. Limits are per model per project, so splitting agents across models gives separate daily budgets. Check your real numbers at aistudio.google.com/rate-limit.
+Free-tier notes: the fallback is Gemini 3 Flash (`gemini-3-flash-preview`), about 5 requests a minute, about 250K tokens a minute, and 20 requests a day, which is why the agents run local by default and keep Gemini as the fallback. Limits are per model per project, so splitting agents across models gives separate daily budgets. Check your real numbers at aistudio.google.com/rate-limit.
 
 | Model | Free-tier limit | Role |
 | --- | --- | --- |
